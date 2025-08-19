@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fitness Tracker</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap title">
+      <h1>🏃 Fitness Tracker</h1>
+      <span class="badge">Local · Offline</span>
+      <div class="right"></div>
+      <span class="muted" id="todayLabel"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left: Dashboard + Chart -->
+    <section class="panel">
+      <div class="inner">
+        <h2>Dashboard</h2>
+        <div class="grid cols-3" id="kpiGrid">
+          <div class="kpi">
+            <div class="label">Steps (Today)</div>
+            <div class="value" id="stepsToday">0</div>
+            <div class="progress"><div class="bar blue" id="stepsBar"></div></div>
+          </div>
+          <div class="kpi">
+            <div class="label">Workout Minutes (Today)</div>
+            <div class="value" id="minsToday">0</div>
+            <div class="progress"><div class="bar" id="minsBar"></div></div>
+          </div>
+          <div class="kpi">
+            <div class="label">Calories (Today)</div>
+            <div class="value" id="calToday">0</div>
+            <div class="progress"><div class="bar warn" id="calBar"></div></div>
+          </div>
+        </div>
+
+        <div class="grid cols-2" style="margin-top:14px">
+          <div class="kpi">
+            <div class="label">This Week Summary</div>
+            <div class="value" id="weekSummary">—</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Goals</div>
+            <div class="value" id="goalSummary">—</div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div class="inner">
+            <h2>7-Day Trend</h2>
+            <canvas id="trendChart" height="140"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Add Entry + Settings + Table -->
+    <section class="panel">
+      <div class="inner">
+        <h2>Add / Log Activity</h2>
+        <form id="entryForm">
+          <div class="row">
+            <div>
+              <label for="date">Date</label>
+              <input type="date" id="date" required />
+            </div>
+            <div>
+              <label for="steps">Steps</label>
+              <input type="number" id="steps" min="0" placeholder="e.g., 7500" />
+            </div>
+          </div>
+          <div class="row-3" style="margin-top:6px">
+            <div>
+              <label for="type">Exercise Type</label>
+              <select id="type">
+                <option value="">— Select —</option>
+                <option>Walking</option>
+                <option>Running</option>
+                <option>Cycling</option>
+                <option>Gym</option>
+                <option>Yoga</option>
+                <option>HIIT</option>
+                <option>Swimming</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="duration">Duration (minutes)</label>
+              <input type="number" id="duration" min="0" placeholder="e.g., 30" />
+            </div>
+            <div>
+              <label for="calories">Calories</label>
+              <input type="number" id="calories" min="0" placeholder="e.g., 250" />
+            </div>
+          </div>
+          <div class="actions" style="margin-top:12px">
+            <button type="submit">Save Entry</button>
+            <button type="button" class="secondary" id="resetFormBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="panel" style="margin-top:16px">
+          <div class="inner">
+            <h2>Settings</h2>
+            <form id="goalForm">
+              <div class="row-3">
+                <div>
+                  <label for="goalSteps">Daily Steps Goal</label>
+                  <input type="number" id="goalSteps" min="0" value="10000" />
+                </div>
+                <div>
+                  <label for="goalMins">Daily Minutes Goal</label>
+                  <input type="number" id="goalMins" min="0" value="30" />
+                </div>
+                <div>
+                  <label for="goalCal">Daily Calories Goal</label>
+                  <input type="number" id="goalCal" min="0" value="500" />
+                </div>
+              </div>
+              <div class="actions" style="margin-top:12px">
+                <button type="submit">Save Goals</button>
+                <button type="button" class="secondary" id="clearAllBtn">Clear All Data</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <div class="inner">
+            <h2>Entries</h2>
+            <div class="muted">Most recent first</div>
+            <table id="entriesTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Steps</th>
+                  <th>Type</th>
+                  <th>Minutes</th>
+                  <th>Calories</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="entriesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer>
+  Devs by <strong>Eng. Mohamed Yasin</strong> — Tip: You can export your data via your browser’s DevTools by copying <code>localStorage["fitnessData"]</code> and saving as JSON.
+</footer>
+
+
+  <div class="toast" id="toast"></div>
+
+
+<script src="app.js" defer></script>
+
+<button id="exportPdfBtn">Export as PDF</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>
